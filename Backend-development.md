@@ -1,4 +1,4 @@
-The Relations inspector considers any type as backend that lives in the editor dll and implements IGraphBackend. The utility classes shipped with the package contain basic implementations of all IGraphBackend members.
+The Relations inspector considers any type as backend that lives in the editor dll and implements [IGraphBackend](https://github.com/seldomU/RIBackendUtil/wiki/IGraphBackend-members). The utility classes shipped with the package contain basic implementations of all IGraphBackend members.
 
 ###Getting started
 First, you need to decide on the type of your entities, relations and how to define a relation in your graph. As an example, we'll develop a GameObject hierarchy backend. It will accept GameObjects dragged from the hierarchy window and show their child GameObjects. In this case it seems straighforward:
