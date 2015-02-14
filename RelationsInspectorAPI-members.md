@@ -18,7 +18,7 @@ void Repaint();
 ```
 > Draws a fresh view of the graph.
 
-```
+``` csharp
 void SelectEntityNodes(System.Predicate<object> doSelect);
 ```
 > Makes the window select graph nodes according to the predicate.
