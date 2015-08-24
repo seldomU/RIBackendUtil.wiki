@@ -3,12 +3,17 @@ Backend interface. The two generic parameters are the graph entity type T and re
 ``` csharp
 IEnumerable<T> Init(IEnumerable<object> targets, RelationsInspectorAPI api);
 ```
-> First call the backend gets. Returned entities are used as roots of graph contstruction. API parameter is for any graph manipulation the backend may want to make, like adding/removing entities or relations.
+> First call the backend gets. Returned entities are used as roots for the graph construction. The **api** parameter allows the backend to make graph manipulations, like adding/removing entities or relations.
 
 ``` csharp
-IEnumerable<Tuple<T, P>> GetRelations(T entity);
+IEnumerable<Tuple<T, P>> GetRelated(T entity);
 ```
-> Graph construction needs the tags and targets of all relations in which the entity is the subject.
+> Graph construction needs the other entities and relation types of all relations in which **entity** is the subject.
+
+``` csharp
+IEnumerable<Tuple<T, P>> GetRelating(T entity);
+```
+> Graph construction needs the other entities and relation types of all the relations in which **entity** is the object.
 
 #### Graph modification
 
