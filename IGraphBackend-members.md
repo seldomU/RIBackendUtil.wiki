@@ -1,9 +1,9 @@
-Backend interface. The two generic parameters are the graph entity type T and relation type P.
+To create a backend type, add a class to your project that implements this interface. Its two generic parameters are the graph entity type T and relation type P.
 
 ``` csharp
 IEnumerable<T> Init(IEnumerable<object> targets, RelationsInspectorAPI api);
 ```
-> First call the backend gets. Returned entities are used as roots for the graph construction. The **api** parameter allows the backend to make graph manipulations, like adding/removing entities or relations.
+> This method is called after a new backend instance was created. Returned entities are used as roots for the graph construction. The **targets** parameter contains the objects to inspect. The **api** parameter allows the backend to make graph manipulations, like adding/removing entities or relations.
 
 ``` csharp
 IEnumerable<Tuple<T, P>> GetRelated(T entity);
@@ -45,6 +45,11 @@ string GetTooltip(T entity);
 > UI needs a string to use as entity widget tooltip.
 
 ``` csharp
+string GetTooltip(P tag);
+```
+> UI needs a string to use as relation widget tooltip.
+
+``` csharp
 Rect OnGUI();
 ```
 > UI is being drawn. Backend gets a chance to draw its own controls. Returns the remaining space as rect. The graph is then drawn in that rect.
@@ -57,11 +62,11 @@ void OnEntityContextClick(IEnumerable<T> entities);
 > UI got a context click on the given entities. Backend may want to show a menu.
 
 ``` csharp
-void OnEntitySelectionChange(T[] selection);
-```
-> UI selection changed.
-
-``` csharp
 void OnRelationContextClick(T source, T target, P tag);
 ```
 > UI got a context click on the given relation's marker. Backend may wnat to show a menu.
+
+``` csharp
+void OnEntitySelectionChange(T[] selection);
+```
+> UI selection changed.
