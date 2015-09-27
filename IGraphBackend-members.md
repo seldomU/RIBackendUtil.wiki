@@ -40,12 +40,12 @@ Color GetRelationColor(P relationTagValue);
 > UI needs the color in which to paint the relation marker.
 
 ``` csharp
-string GetTooltip(T entity);
+string GetEntityTooltip(T entity);
 ```
 > UI needs a string to use as entity widget tooltip.
 
 ``` csharp
-string GetTooltip(P tag);
+string GetTagTooltip(P tag);
 ```
 > UI needs a string to use as relation widget tooltip.
 
@@ -70,3 +70,8 @@ void OnRelationContextClick(T source, T target, P tag);
 void OnEntitySelectionChange(T[] selection);
 ```
 > UI selection changed.
+
+``` csharp
+void OnUnitySelectionChange();
+```
+> Unity selected objects changed.
