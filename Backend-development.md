@@ -35,38 +35,40 @@ We derive from *MinimalBackend* (one of the utility classes) instead of *IGraphB
 
 In the following sections, we'll add more features to the backend.
 
-###Pimping your backend
+###Extending your backend
 
 #### Changing relations through context menus
 
-Lets allow the user to modify the hierarchy by adding and removing relations. We'll do that with context menus for the entity and relation widgets. Add *using* directives for **UnityEditor** and **System.Linq**, and the following code:
+Lets allow the user to modify the hierarchy by adding and removing relations. We'll do that with context menus for the entity and relation widgets. Add the following code:
 
 ``` csharp
-	public override void OnEntityContextClick(IEnumerable<GameObject> entities)
-	{
-		var menu = new GenericMenu();
-		menu.AddItem(new GUIContent("Add relation"), false, () => api.InitRelation(entities.ToArray(), null));
-		menu.ShowAsContext();
-	}
+using UnityEditor;
+using RelationsInspector;
+using System.Linq;
 
-	public override void CreateRelation(GameObject source, GameObject target, string tag)
-	{
-		target.transform.parent = source.transform;
-		api.AddRelation(source, target, tag);
-	}
+...
 
-	public override void OnRelationContextClick(GameObject source, GameObject target, string tag)
-	{
-		var menu = new GenericMenu();
-		menu.AddItem(new GUIContent("Remove relation"), false, () => DeleteRelation(source, target, tag) );
-		menu.ShowAsContext();
-	}
+    public override void OnEntityContextClick( IEnumerable<GameObject> entities, GenericMenu menu )
+    {
+        menu.AddItem( new GUIContent( "Add relation" ), false, () => api.InitRelation( entities.ToArray(), null ) );
+    }
 
-	void DeleteRelation(GameObject source, GameObject target, string tag)
-	{
-		target.transform.parent = null;
-		api.RemoveRelation(source, target, tag);
-	}
+    public override void CreateRelation( GameObject source, GameObject target, string tag )
+    {
+        target.transform.parent = source.transform;
+        api.AddRelation( source, target, tag );
+    }
+
+    public override void OnRelationContextClick( Relation<GameObject, string> relation, GenericMenu menu)
+    {
+        menu.AddItem( new GUIContent( "Remove relation" ), false, () => DeleteRelation( relation.Source, relation.Target, relation.Tag ) );
+    }
+
+    void DeleteRelation( GameObject source, GameObject target, string tag )
+    {
+        target.transform.parent = null;
+        api.RemoveRelation( source, target, tag );
+    }
 ```
 
 Removing a relation is straightforward. Our deletion function disconnects the GameObject transform and tells the API to remove the relation edge from the graph. 
