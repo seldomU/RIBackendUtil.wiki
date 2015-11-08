@@ -1,11 +1,14 @@
-The Relations inspector considers any type as backend that lives in the editor dll and implements [IGraphBackend](https://github.com/seldomU/RIBackendUtil/wiki/IGraphBackend-members). The utility classes shipped with the package contain basic implementations of all IGraphBackend members.
+A backend is a C# class that tells the Relations inspector (RI) what kind of relations it should display, how they should be displayed, and how the user should be allowed to modify them.
+
+RI uses all types that live in the editor dll and implement [IGraphBackend](https://github.com/seldomU/RIBackendUtil/wiki/IGraphBackend-members) as backends. The utility classes shipped with the package contain basic implementations that you can build off of.
 
 ###Getting started
 First, you need to decide on the type of your entities, relations and how to define a relation in your graph. As an example, we'll develop a GameObject hierarchy backend. It will accept GameObjects dragged from the hierarchy window and show their child GameObjects. In this case it seems straighforward:
 
 - entity type: GameObject
-- relation type: can be anything. We only have a single kind of relation (parent->child), so there is no need to distinguish. We pick string, arbitrarily.
 - relation definition: an entity B is related to another entity A, if A's transform contains B's transform
+- relation type: can be anything. We only have a single kind of relation (parent->child). With no other kind to distinguish it from, any type will do. We pick string, arbitrarily.
+
 
 With that, we can implement our backend's first version.
 
@@ -28,7 +31,7 @@ public class GameObjectHierarchyBackend : MinimalBackend<GameObject, string>
 
 Save that to *Assets\Editor* or any other editor folder, wait for Unity to recompile the dll, and now it should be selectable in the RI. Drag in scene objects and you should see their hierarchy graph.
 
-We derive from *MinimalBackend* (one of the utility classes) instead of *IGraphBackend*, because it contains default implementations of all interface members, and allows us to focus on the key properties: the entity- and relation type become generic params of the backend type, and the relation definition becomes the code of *GetRelatedEntities*.
+We derive from *MinimalBackend* (one of the utility classes) instead of *IGraphBackend*, because it contains default implementations of all interface members, and allows us to focus on the key properties: the entity- and relation type become generic arguments of the backend type, and the relation definition becomes the code of *GetRelatedEntities*.
 
 In the following sections, we'll add more features to the backend.
 
