@@ -13,6 +13,7 @@ The toolbar also contains:
 * buttons for navigating back and forth through the graphs you opened
 * a **Clear** button, that will reset the window
 * a **Rebuild** button, that will generate a new graph from the current target objects
+* a **Relayout** button, that will re-run the layout algorithm on the current graph
 * a **Layout** selector, that lets you arrange the graph in a tree layout, if applicable
 * a **Entity widget** selector, that offers two ways of displaying entity nodes
 * a menu that contains settings and usefull links
