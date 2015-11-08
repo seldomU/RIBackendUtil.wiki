@@ -3,17 +3,13 @@ To create a backend type, add a class to your project that implements this inter
 ``` csharp
 IEnumerable<T> Init(IEnumerable<object> targets, RelationsInspectorAPI api);
 ```
-> This method is called after a new backend instance was created. Returned entities are used as roots for the graph construction. The **targets** parameter contains the objects to inspect. The **api** parameter allows the backend to make graph manipulations, like adding/removing entities or relations.
+> This method is called after a new backend instance was created. Returned entities are used as seeds for the graph construction. The **targets** parameter contains the objects to inspect. The **api** parameter allows the backend to make graph manipulations, like adding/removing entities or relations.
 
 ``` csharp
-IEnumerable<Tuple<T, P>> GetRelated(T entity);
+IEnumerable<Relation<T, P>> GetRelations(T entity);
 ```
-> Graph construction needs the other entities and relation types of all relations in which **entity** is the subject.
-
-``` csharp
-IEnumerable<Tuple<T, P>> GetRelating(T entity);
-```
-> Graph construction needs the other entities and relation types of all the relations in which **entity** is the object.
+> Returns the relations in which the given **entity** takes part. This is used to grow the graph from the seed entities.
+Any relation can be returned by either its source or target entity or both.
 
 #### Graph modification
 
@@ -57,14 +53,14 @@ Rect OnGUI();
 #### Other events
 
 ``` csharp
-void OnEntityContextClick(IEnumerable<T> entities);
+void OnEntityContextClick(IEnumerable<T> entities, GenericMenu contextMenu);
 ```
-> UI got a context click on the given entities. Backend may want to show a menu.
+> UI got a context click on the given entities. Items can be added to the given context menu.
 
 ``` csharp
-void OnRelationContextClick(T source, T target, P tag);
+void OnRelationContextClick(Relation<T,P> relation, GenericMenu contextMenu);
 ```
-> UI got a context click on the given relation's marker. Backend may wnat to show a menu.
+> UI got a context click on the given relation's marker. Items can be added to the given context menu.
 
 ``` csharp
 void OnEntitySelectionChange(T[] selection);
@@ -75,3 +71,8 @@ void OnEntitySelectionChange(T[] selection);
 void OnUnitySelectionChange();
 ```
 > Unity selected objects changed.
+
+``` csharp
+void OnCommand(string command)
+```
+> A command event has been sent to the Relations inspector window. Use this to allow your own tool code to talk to your backend.
