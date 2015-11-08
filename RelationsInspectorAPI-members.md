@@ -19,6 +19,16 @@ void Repaint();
 > Draws a fresh view of the graph.
 
 ``` csharp
+void Rebuild();
+```
+> rebuild the graph from its current target objects
+
+``` csharp
+void Relayout();
+```
+> redo the layout of the current graph
+
+``` csharp
 void SelectEntityNodes(System.Predicate<object> doSelect);
 ```
 > Makes the window select graph nodes according to the predicate.
@@ -33,6 +43,16 @@ void AddEntity(object entity, Vector2 position);
 void RemoveEntity(object entity);
 ```
 > Removes entity and all its relations from the graph.
+
+``` csharp
+void ExpandEntity(object entity);
+```
+> Add relations of the given entity that have been hidden before, either due to the graph size limit or folding.
+
+``` csharp
+void FoldEntity(object entity);
+```
+> Remove relations of the given entity. This will not affect relations that connect the entity to one of the target entities.
 
 ``` csharp
 void AddRelation(object sourceEntity, object targetEntity, object tag);
