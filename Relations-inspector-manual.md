@@ -6,25 +6,24 @@ Each kind of relation graph is driven by a backend class. A backend defines what
 
 Using the RI
 -------------------
-Typically, you drag and drop some assets (the target objects) into the RI window. The RI will pick a backend that fits their types and show a graph made by the backend from your target objects. The auto-selected backend may not be the one you want, so the graph might look underwhelming. In the toolbar you'll find a dropdown where you can choose between all backends that fit your target types.
+Typically, you drag and drop some assets (the target objects) into the RI window. The RI will pick a backend that fits their types and show a graph made by the backend from your target objects. If the auto-selected backend is not the one you want, you'll find a dropdown in the toolbar where you can choose between all backends that fit your target types.
 
 The toolbar also contains:
 
-* a **Clear** button, that will reset the target objects and the graph
-* a **Refresh** button, that will generate a new graph from the current target objects
+* buttons for navigating back and forth through the graphs you opened
+* a **Clear** button, that will reset the window
+* a **Rebuild** button, that will generate a new graph from the current target objects
 * a **Layout** selector, that lets you arrange the graph in a tree layout, if applicable
 * a **Entity widget** selector, that offers two ways of displaying entity nodes
+* a menu that contains settings and usefull links
 
 The rest of the window contains the graph and its minimap, as well as  backend-specific GUI controls, if there are any. The graph area responds to the following inputs:
 
 * dragging objects into the window makes them the new inspection targets. If *control* is held down at the same time, the objects are added to the existing inspection targets.
-* moving the mouse wheel zooms in and out
+* moving the mouse wheel zooms in and out. When holding down *control* or *shift* the zoom will only affect the horizontal or vertical axis
 * dragging the graph-area while the right mouse button is pressed, shifts the graph
 * clicking into the minimap makes the window focus on the clicked location
 * left-clicking an entity widget will select it. Pressing control at the same time adds the entity to the existing selection.
 * dragging the graph-area while the left mouse button is pressed, selects all entities in the drag area
 * right-clicking the graph-area while pressing control creates an entity, if the backend permits
 * right clicking on entity- and relationwidgets is handled by each backend. It may open a context menu
-
-
-If you want to create a graph from scratch: clear the window, select your backend and use its controls to create and modify your data.
