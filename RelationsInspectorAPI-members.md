@@ -1,4 +1,4 @@
-This API makes Relations inspector functionality accessible to backend classes and other unity tools.
+This API makes Relations inspector functionality accessible to your code. Backend classes get an API object with the `Init` method, external tools can use the `GetAPI` method of `RelationsInspectorWindow`.
 
 ``` csharp
 void ResetTargets(object[] targets);
