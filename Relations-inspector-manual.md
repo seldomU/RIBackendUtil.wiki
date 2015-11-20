@@ -7,6 +7,7 @@ Each kind of relation graph is driven by a backend class. A backend defines what
 Using the RI
 -------------------
 Typically, you drag and drop some assets (the target objects) into the RI window. The RI will pick a backend that fits their types and show a graph made by the backend from your target objects. If the auto-selected backend is not the one you want, you'll find a dropdown in the toolbar where you can choose between all backends that fit your target types.
+Alternatively, you can use the [API](https://github.com/seldomU/RIBackendUtil/wiki/RelationsInspectorAPI-members) to set target objects and pick the backend type from within your tool code. 
 
 The toolbar also contains:
 
