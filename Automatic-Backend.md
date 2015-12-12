@@ -6,7 +6,7 @@ The Relations inspector comes with a set of attributes that allow you to inspect
 
 Here is a simple example of an item upgrade type, where each object unlocks a number of dependent items.
 
-`using UnityEngine;
+```using UnityEngine;
 using System.Collections.Generic;
 using RelationsInspector.Backend.AutoBackend;
 
@@ -16,6 +16,6 @@ public class Upgrade : MonoBehaviour
     [Related]
     public List<Upgrade> unlockedUpgrade; 
     public int attackStrength;
-}`
+}```
 
 With that, you can now inspect objects of your type. The backend dropdown list will contain an entry named "RIAutoBackend of YOURTYPENAME".
