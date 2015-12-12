@@ -29,7 +29,7 @@ public class GameObjectHierarchyBackend : MinimalBackend<GameObject, string>
 }
 ```
 
-Save that to *Assets\Editor* or any other editor folder, wait for Unity to recompile the dll, and now it should be selectable in the RI. Drag in scene objects and you should see their hierarchy graph.
+Save that to *Assets\Editor* or any other editor folder, wait for Unity to recompile the dll, and now it should be selectable in the RI. Drag scene objects into the window and you should see their hierarchy graph.
 
 We derive from *MinimalBackend* (one of the utility classes) instead of *IGraphBackend*, because it contains default implementations of all interface members, and allows us to focus on the key properties: the entity- and relation type become generic arguments of the backend type, and the relation definition becomes the code of *GetRelatedEntities*.
 
