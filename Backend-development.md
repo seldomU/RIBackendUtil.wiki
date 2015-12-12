@@ -56,6 +56,8 @@ using System.Linq;
     public override void CreateRelation( GameObject source, GameObject target, string tag )
     {
         target.transform.parent = source.transform;
+        EditorUtility.SetDirty( source );
+        EditorUtility.SetDirty( target );
         api.AddRelation( source, target, tag );
     }
 
@@ -67,6 +69,8 @@ using System.Linq;
     void DeleteRelation( GameObject source, GameObject target, string tag )
     {
         target.transform.parent = null;
+        EditorUtility.SetDirty( source );
+        EditorUtility.SetDirty( target );
         api.RemoveRelation( source, target, tag );
     }
 ```
