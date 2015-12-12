@@ -11,6 +11,11 @@ void AddTargets(object[] targets);
 > Clears the current graph and creates a new one for the union of existing and added targets.
 
 ``` csharp
+object[] GetTargets()
+```
+> Returns the current target objects.
+
+``` csharp
 void SetBackend(Type backendType);
 ```
 > Enforces selection of the given backend type.
