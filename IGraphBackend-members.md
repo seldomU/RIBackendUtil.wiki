@@ -73,6 +73,11 @@ void OnUnitySelectionChange();
 > Unity selected objects changed.
 
 ``` csharp
+void OnDestroy();
+```
+> Backend object is about to be destroyed.
+
+``` csharp
 void OnCommand(string command)
 ```
 > A command event has been sent to the Relations inspector window. Use this to allow your own tool code to talk to your backend.
