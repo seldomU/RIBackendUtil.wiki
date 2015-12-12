@@ -50,7 +50,7 @@ using System.Linq;
 
     public override void OnEntityContextClick( IEnumerable<GameObject> entities, GenericMenu menu )
     {
-        menu.AddItem( new GUIContent( "Add relation" ), false, () => api.InitRelation( entities.ToArray(), null ) );
+        menu.AddItem( new GUIContent( "Add as child" ), false, () => api.InitRelation( entities.ToArray(), null ) );
     }
 
     public override void CreateRelation( GameObject source, GameObject target, string tag )
@@ -63,7 +63,7 @@ using System.Linq;
 
     public override void OnRelationContextClick( Relation<GameObject, string> relation, GenericMenu menu)
     {
-        menu.AddItem( new GUIContent( "Remove relation" ), false, () => DeleteRelation( relation.Source, relation.Target, relation.Tag ) );
+        menu.AddItem( new GUIContent( "Un-child" ), false, () => DeleteRelation( relation.Source, relation.Target, relation.Tag ) );
     }
 
     void DeleteRelation( GameObject source, GameObject target, string tag )
