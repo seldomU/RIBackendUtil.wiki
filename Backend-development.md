@@ -1,6 +1,6 @@
 A backend is a C# class that tells the Relations inspector (RI) what kind of relations it should display, how they should be displayed, and how the user should be allowed to modify them.
 
-RI uses a type as backend if it lives in the editor dll and implements [IGraphBackend](https://github.com/seldomU/RIBackendUtil/wiki/IGraphBackend-members). The utility classes shipped with the package contain basic implementations that you can build off of. If you don't want to implement a backend for your types, try an [auto-generated](https://github.com/seldomU/RIBackendUtil/wiki/Automatic-Backend) one.
+RI uses any class as backend that lives in the editor dll and implements [IGraphBackend](https://github.com/seldomU/RIBackendUtil/wiki/IGraphBackend-members). The utility classes shipped with the package contain basic implementations that you can build off of. If you don't want to implement a backend for your types, try an [auto-generated](https://github.com/seldomU/RIBackendUtil/wiki/Automatic-Backend) one.
 
 ###Getting started
 First, you need to decide on the type of your entities, relations and how to define a relation in your graph. As an example, we'll develop a GameObject hierarchy backend. It will accept GameObjects dragged from the hierarchy window and show their child GameObjects. In this case it seems straighforward:
