@@ -105,29 +105,15 @@ As an example control, we'll add a searchbar. We'll update the node selection ba
 Add a variable ```string searchstring;``` to the class, also add this function:
 
 ``` csharp
-	public override Rect OnGUI()
-	{
-		GUILayout.BeginHorizontal();
-		{
-			GUILayout.FlexibleSpace();
-			EditorGUI.BeginChangeCheck();
-			searchstring = EditorGUILayout.TextField(searchstring, GUI.skin.FindStyle("ToolbarSeachTextField"));
-			bool resetSearchString = GUILayout.Button("", GUI.skin.FindStyle("ToolbarSeachCancelButton"));
-			if (EditorGUI.EndChangeCheck())
-			{
-				if (resetSearchString)
-				{
-					searchstring = string.Empty;
-					GUI.FocusControl(null);
-				}
-
-				if (string.IsNullOrEmpty(searchstring))
-					api.SelectEntityNodes(x => { return false; });
-				else
-					api.SelectEntityNodes(x => (x as GameObject).name.Contains(searchstring));
-			}
-		}
-		GUILayout.EndHorizontal();
-		return BackendUtil.GetMaxRect();
-	}
+    public override Rect OnGUI()
+    {
+        GUILayout.BeginHorizontal( EditorStyles.toolbar );
+        {
+            GUILayout.FlexibleSpace();
+            searchstring = BackendUtil.DrawEntitySelectSearchField( searchstring, api );
+        }
+        GUILayout.EndHorizontal();
+        
+        return base.OnGUI();
+    }
 ```
