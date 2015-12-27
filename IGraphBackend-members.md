@@ -1,14 +1,19 @@
 To create a backend type, add a class to your project that implements this interface. Its two generic parameters are the graph entity type T and relation type P.
 
 ``` csharp
-IEnumerable<T> Init(IEnumerable<object> targets, RelationsInspectorAPI api);
+void Awake( RelationsInspectorAPI api )
 ```
-> This method is called after a new backend instance was created. Returned entities are used as seeds for the graph construction. The **targets** parameter contains the objects to inspect. The **api** parameter allows the backend to make graph manipulations, like adding/removing entities or relations.
+> Called by the backend constructor. The **api** parameter allows the backend to make graph manipulations, like adding/removing entities or relations.
+
+``` csharp
+IEnumerable<T> Init(object target);
+```
+> This method generates graph entities from a target object, typically by just casting it. It is called after Awake, for each target object. 
 
 ``` csharp
 IEnumerable<Relation<T, P>> GetRelations(T entity);
 ```
-> Returns the relations in which the given **entity** takes part. This is used to grow the graph from the seed entities.
+> Returns the relations which the given **entity** is a part of. It is used to grow the graph from the seed entities.
 Any relation can be returned by either its source or target entity or both.
 
 #### Graph modification
