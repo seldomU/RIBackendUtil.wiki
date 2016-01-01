@@ -14,18 +14,18 @@ With that, we can implement our backend's first version.
 
 ``` csharp
 using UnityEngine;
-using RelationsInspector.Backend;
-using System.Collections;
 using System.Collections.Generic;
+using RelationsInspector;
+using RelationsInspector.Backend;
 
-public class GameObjectHierarchyBackend : MinimalBackend<GameObject, string>
+public class TestBackend : MinimalBackend<GameObject, string>
 {
-	public override IEnumerable<GameObject> GetRelatedEntities(GameObject entity)
-	{
-		// include sub-gameObjects
-		foreach (Transform t in entity.transform)
-			yield return t.gameObject;
-	}
+    public override IEnumerable<Relation<GameObject, string>> GetRelations( GameObject entity )
+    {
+        // include child-gameObjects
+        foreach ( Transform t in entity.transform )
+            yield return new Relation<GameObject, string>( entity, t.gameObject, string.Empty );
+    }
 }
 ```
 
