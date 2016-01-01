@@ -77,11 +77,11 @@ using System.Linq;
 
 Removing a relation is straightforward. Our deletion function disconnects the GameObject transform and tells the API to remove the relation edge from the graph. 
 
-Adding a relation requires one more step: the user has to select a second entity. That is handled by the **InitRelation** API call. **CreateRelation** is where we finally connect the transform and make the API add an edge to the graph.
+Adding a relation requires one more step: the user has to select a second entity. That is handled by the *InitRelation* API call. *CreateRelation* is where we finally connect the transform and make the API add an edge to the graph.
 
 #### Adding/Removing entites
 
-Add this to the **OnEntityContextClick** handler:
+Add this to the *OnEntityContextClick* handler:
 ``` csharp
 menu.AddItem(new GUIContent("Delete entity"), false, () => { foreach (var e in entities) DeleteEntity(e); });
 ```
@@ -102,7 +102,7 @@ also add these functions:
 Now you can use the context menu to remove entities and right click + control to create them.
 
 #### Adding a toolbar and GUI controls
-The **OnGUI** backend method lets us draw GUI controls to the window, and expects us to return a Rect, describing the remaining space, which will be used for drawing the graph. 
+The *OnGUI* backend method lets us draw GUI controls to the window, and expects us to return a Rect, describing the remaining space, which will be used for drawing the graph. 
 
 As an example control, we'll add a searchbar. We'll update the node selection based on the search string.
 
@@ -122,4 +122,4 @@ Add a variable ```string searchstring;``` to the class, also add this function:
     }
 ```
 
-Here we use the searchfield utility, which update the entity selecting through the api for us, based on **searchstring**'s value. At the end **base.OnGUI** calculates the remaining window space for us.
+Here we use the searchfield utility, which update the entity selecting through the api for us, based on *searchstring*'s value. At the end *base.OnGUI* calculates the remaining window space for us.
