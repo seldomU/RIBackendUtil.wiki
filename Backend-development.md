@@ -79,6 +79,8 @@ Removing a relation is straightforward. Our deletion function disconnects the Ga
 
 Adding a relation requires one more step: the user has to select a second entity. That is handled by the *InitRelation* API call. *CreateRelation* is where we finally connect the transform and make the API add an edge to the graph.
 
+Depending on your usecase, there could be constraints on how entities can be related. The scene hierarchy does not allow the child of a gameobject to also be it's parent, or gameobjects to be their own parents. You have to enforce all such constraints in *CreateRelation*. Without such restictions, RI will happily any of the following: objects being related to themselves, multiple relations between a pair of objects, cyclic relations, disjoint subgraphs, object without relations.
+
 #### Adding/Removing entites
 
 Add this to the *OnEntityContextClick* handler:
