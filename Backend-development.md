@@ -102,7 +102,7 @@ also add these functions:
 Now you can use the context menu to remove entities and right click + control to create them.
 
 #### Adding a toolbar and GUI controls
-The **OnGUI** backend method lets us draw GUI controls to the window, and expects us to return a Rect, which will be used for drawing the graph. 
+The **OnGUI** backend method lets us draw GUI controls to the window, and expects us to return a Rect, describing the remaining space, which will be used for drawing the graph. 
 
 As an example control, we'll add a searchbar. We'll update the node selection based on the search string.
 
