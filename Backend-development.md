@@ -121,3 +121,5 @@ Add a variable ```string searchstring;``` to the class, also add this function:
         return base.OnGUI();
     }
 ```
+
+Here we use the searchfield utility, which update the entity selecting through the api for us, based on **searchstring**'s value. At the end **base.OnGUI** calculates the remaining window space for us.
