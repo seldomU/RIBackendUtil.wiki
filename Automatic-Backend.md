@@ -2,7 +2,7 @@ The Relations inspector comes with a set of attributes that allow you to inspect
 
 * `AutoBackend `-- indicates that RI should make an automatic backend for the marked type
 * `Related `--  indicates that the marked object(s) are related to this object
-* `Relating `-- indicates that the marked object(s) are relatint to this object
+* `Relating `-- indicates that the marked object(s) are relating to this object
 
 Here is a simple example of an item upgrade type, where each object unlocks a number of dependent items.
 
