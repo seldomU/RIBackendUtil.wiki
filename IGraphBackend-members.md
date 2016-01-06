@@ -19,11 +19,6 @@ Any relation can be returned by either its source or target entity or both.
 #### Graph modification
 
 ``` csharp
-void CreateEntity(Vector2 position);
-```
-> UI wants to create a new entity at the given graph position.
-
-``` csharp
 void CreateRelation(T source, T target, P tag);
 ```
 > UI wants to create a new relation with the given properties.
