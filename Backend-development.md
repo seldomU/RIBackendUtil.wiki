@@ -81,28 +81,6 @@ Adding a relation requires one more step: the user has to select a second entity
 
 Depending on your usecase, there could be constraints on how entities can be related. The scene hierarchy does not allow the child of a gameobject to also be it's parent, or gameobjects to be their own parents. You have to enforce all such constraints in *CreateRelation*. Without such restictions, RI will happily any of the following: objects being related to themselves, multiple relations between a pair of objects, cyclic relations, disjoint subgraphs, object without relations.
 
-#### Adding/Removing entites
-
-Add this to the *OnEntityContextClick* handler:
-``` csharp
-menu.AddItem(new GUIContent("Delete entity"), false, () => { foreach (var e in entities) DeleteEntity(e); });
-```
-also add these functions:
-```csharp
-	public override void CreateEntity(Vector2 position)
-	{
-		var gameObject = new GameObject();
-		api.AddEntity(gameObject, position);
-	}
-
-	void DeleteEntity(GameObject entity)
-	{
-		api.RemoveEntity(entity);
-		GameObject.DestroyImmediate(entity);		
-	}
-```
-Now you can use the context menu to remove entities and right click + control to create them.
-
 #### Adding a toolbar and GUI controls
 The *OnGUI* backend method lets us draw GUI controls to the window, and expects us to return a Rect, describing the remaining space, which will be used for drawing the graph. 
 
@@ -125,3 +103,26 @@ Add a variable ```string searchstring;``` to the class, also add this function:
 ```
 
 Here we use the searchfield utility, which update the entity selecting through the api for us, based on the value of *searchstring*. At the end *base.OnGUI* calculates the remaining window space for us.
+
+#### Adding/Removing entites
+You can add existing objects by dragging them into the RI window while holding down the CTRL key or passing them to the AddTargets or AddEntity API calls. The window toolbar is a good place for entity creation controls. Add this to your OnGUI method body:
+``` csharp
+         if ( GUILayout.Button("Add GameObject", EditorStyles.toolbarButton, GUILayout.ExpandWidth( false )) )
+         {                    
+            api.AddEntity( new GameObject(), Vector2.zero );
+         }
+```
+
+Entity deletion is best done as a  *OnEntityContextClick* handler:
+``` csharp
+menu.AddItem(new GUIContent("Delete entity"), false, () => { foreach (var e in entities) DeleteEntity(e); });
+```
+Add these functions:
+```csharp
+	void DeleteEntity(GameObject entity)
+	{
+		api.RemoveEntity(entity);
+		GameObject.DestroyImmediate(entity);		
+	}
+```
+Unity cleans up the broken tranform references that result from removing a GameObject. In other cases, you have to do this yourself: use the API's FindRelations method and clean them all up before removing the entity, like it's done [here](https://github.com/seldomU/RIBackendUtil/blob/master/ScriptableObjectBackend.cs#L101).
