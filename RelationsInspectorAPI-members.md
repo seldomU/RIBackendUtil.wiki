@@ -75,3 +75,8 @@ void RemoveRelation(object sourceEntity, object targetEntity, object tag);
 void InitRelation(object[] sourceEntity, object tag);
 ```
 > Makes the UI initiate the creation of a new relation. The user then gets to pick the target entity, which will result in call to the backend's `CreateEntity`.
+
+``` csharp
+object[] FindRelations(object entity);
+```
+> Returns all relations the entity is involved in.
