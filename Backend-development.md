@@ -107,17 +107,17 @@ Here we use the searchfield utility, which update the entity selecting through t
 #### Adding/Removing entites
 You can add existing objects by dragging them into the RI window while holding down the CTRL key or passing them to the AddTargets or AddEntity API calls. The window toolbar is a good place for entity creation controls. Add this to your OnGUI method body:
 ``` csharp
-         if ( GUILayout.Button("Add GameObject", EditorStyles.toolbarButton, GUILayout.ExpandWidth( false )) )
-         {                    
-            api.AddEntity( new GameObject(), Vector2.zero );
-         }
+    if ( GUILayout.Button("Add GameObject", EditorStyles.toolbarButton, GUILayout.ExpandWidth( false )) )
+    {                    
+       api.AddEntity( new GameObject(), Vector2.zero );
+    }
 ```
 
 Entity deletion is best done as a  *OnEntityContextClick* handler:
 ``` csharp
 menu.AddItem(new GUIContent("Delete entity"), false, () => { foreach (var e in entities) DeleteEntity(e); });
 ```
-Add these functions:
+Add this function:
 ```csharp
 	void DeleteEntity(GameObject entity)
 	{
@@ -125,4 +125,4 @@ Add these functions:
 		GameObject.DestroyImmediate(entity);		
 	}
 ```
-Unity cleans up the broken tranform references that result from removing a GameObject. In other cases, you have to do this yourself: use the API's FindRelations method and clean them all up before removing the entity, like it's done [here](https://github.com/seldomU/RIBackendUtil/blob/master/ScriptableObjectBackend.cs#L101).
+Unity cleans up the broken transform references that result from removing a GameObject. For other entity types, you have to do this yourself: use the API's FindRelations method and clean them all up before removing the entity, like it's done [here](https://github.com/seldomU/RIBackendUtil/blob/master/ScriptableObjectBackend.cs#L101).
