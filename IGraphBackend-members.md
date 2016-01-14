@@ -1,9 +1,9 @@
 To create a backend type, add a class to your project that implements this interface. Its two generic parameters are the graph entity type T and relation type P.
 
 ``` csharp
-void Awake( RelationsInspectorAPI api )
+void Awake( GetAPI getAPI )
 ```
-> Called by the backend constructor. The **api** parameter allows the backend to make graph manipulations, like adding/removing entities or relations.
+> Called by the backend constructor. Calling getAPI(1) returns a [RelationsInspectorAPI](https://github.com/seldomU/RIBackendUtil/wiki/RelationsInspectorAPI-members) object which allows the backend to make graph manipulations, like adding/removing entities or relations, changing the inspection targets or the active backend.
 
 ``` csharp
 IEnumerable<T> Init(object target);
