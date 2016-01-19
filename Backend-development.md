@@ -18,14 +18,18 @@ using System.Collections.Generic;
 using RelationsInspector;
 using RelationsInspector.Backend;
 
-public class TestBackend : MinimalBackend<GameObject, string>
+public class TestBackend1 : MinimalBackend<GameObject, string>
 {
-    public override IEnumerable<Relation<GameObject, string>> GetRelations( GameObject entity )
-    {
-        // include child-gameObjects
-        foreach ( Transform t in entity.transform )
-            yield return new Relation<GameObject, string>( entity, t.gameObject, string.Empty );
-    }
+	public override IEnumerable<Relation<GameObject, string>> GetRelations( GameObject entity )
+	{
+		// parent -> entity
+		if ( entity.transform.parent != null )
+			yield return new Relation<GameObject, string>( entity.transform.parent.gameObject, entity, string.Empty );
+
+		// entity -> children
+		foreach ( Transform t in entity.transform )
+			yield return new Relation<GameObject, string>( entity, t.gameObject, string.Empty );
+	}
 }
 ```
 
@@ -42,37 +46,40 @@ In the following sections, we'll add more features to the backend.
 Lets allow the user to modify the hierarchy by adding and removing relations. We'll do that with context menus for the entity and relation widgets. Add the following code:
 
 ``` csharp
+using UnityEngine;
 using UnityEditor;
-using RelationsInspector;
+using System.Collections.Generic;
 using System.Linq;
+using RelationsInspector;
+using RelationsInspector.Backend;
 
 ...
 
-    public override void OnEntityContextClick( IEnumerable<GameObject> entities, GenericMenu menu )
-    {
-        menu.AddItem( new GUIContent( "Add as child" ), false, () => api.InitRelation( entities.ToArray(), null ) );
-    }
+	public override void OnEntityContextClick( IEnumerable<GameObject> entities, GenericMenu menu )
+	{
+		menu.AddItem( new GUIContent( "Add as child" ), false, () => api.InitRelation( entities.ToArray() ) );
+	}
 
-    public override void CreateRelation( GameObject source, GameObject target, string tag )
-    {
-        target.transform.parent = source.transform;
-        EditorUtility.SetDirty( source );
-        EditorUtility.SetDirty( target );
-        api.AddRelation( source, target, tag );
-    }
+	public override void CreateRelation( GameObject source, GameObject target)
+	{
+		Undo.SetTransformParent( target.transform, source.transform, "Adding as child" );
+		EditorUtility.SetDirty( source );
+		EditorUtility.SetDirty( target );
+		api.AddRelation( source, target, string.Empty );
+	}
 
-    public override void OnRelationContextClick( Relation<GameObject, string> relation, GenericMenu menu)
-    {
-        menu.AddItem( new GUIContent( "Un-child" ), false, () => DeleteRelation( relation.Source, relation.Target, relation.Tag ) );
-    }
+	public override void OnRelationContextClick( Relation<GameObject, string> relation, GenericMenu menu )
+	{
+		menu.AddItem( new GUIContent( "Un-child" ), false, () => DeleteRelation( relation.Source, relation.Target, relation.Tag ) );
+	}
 
-    void DeleteRelation( GameObject source, GameObject target, string tag )
-    {
-        target.transform.parent = null;
-        EditorUtility.SetDirty( source );
-        EditorUtility.SetDirty( target );
-        api.RemoveRelation( source, target, tag );
-    }
+	void DeleteRelation( GameObject source, GameObject target, string tag )
+	{
+		Undo.SetTransformParent( target.transform, null, "Un-childing" );
+		EditorUtility.SetDirty( source );
+		EditorUtility.SetDirty( target );
+		api.RemoveRelation( source, target, tag );
+	}
 ```
 
 Removing a relation is straightforward. Our deletion function disconnects the GameObject transform and tells the API to remove the relation edge from the graph. 
@@ -119,10 +126,10 @@ menu.AddItem(new GUIContent("Delete entity"), false, () => { foreach (var e in e
 ```
 Add this function:
 ```csharp
-	void DeleteEntity(GameObject entity)
+	void DeleteEntity( GameObject entity )
 	{
-		api.RemoveEntity(entity);
-		GameObject.DestroyImmediate(entity);		
+		api.RemoveEntity( entity );
+		Undo.DestroyObjectImmediate( entity );
 	}
 ```
 Unity cleans up the broken transform references that result from removing a GameObject. For other entity types, you have to do this yourself: use the API's FindRelations method and clean them all up before removing the entity, like it's done [here](https://github.com/seldomU/RIBackendUtil/blob/master/ScriptableObjectBackend.cs#L101).
