@@ -1,4 +1,4 @@
-A backend is a C# class that tells the Relations inspector (RI) what kind of relations it should display, how they should be displayed, and how the user should be allowed to modify them.
+A backend is a C# class that tells the RelationsInspector (RI) what kind of relations it should display, how they should be displayed, and how the user should be allowed to modify them.
 
 RI ships with a few example backends, but for your own classes and usecases, you may need to define new backends. The following guide shows you how to do that. By extending the default backend and with the help of utility classes, you can easily pick and choose which backend features you want to customize. If you don't want to implement a backend for your types, try an [auto-generated](https://github.com/seldomU/RIBackendUtil/wiki/Automatic-Backend) one.
 
@@ -126,3 +126,6 @@ Add this function:
 	}
 ```
 Unity cleans up the broken transform references that result from removing a GameObject. For other entity types, you have to do this yourself: use the API's FindRelations method and clean them all up before removing the entity, like it's done [here](https://github.com/seldomU/RIBackendUtil/blob/master/ScriptableObjectBackend.cs#L101).
+
+#### Layout caching
+RI can restore the layout of graphs you had opened before. By default, it will do that only for backends that use Unity objects as entities, where it can rely on unique IDs. If you want to overwrite the default behaviour for your backend, for example because you expect the graph contents to change significantly between views, you can put the SaveLayout attribute on your backend class. `[SaveLayout( false )]` will disable layout saving, `[SaveLayout( true )]` will enable it, even for entity types that are not Unity objects.
