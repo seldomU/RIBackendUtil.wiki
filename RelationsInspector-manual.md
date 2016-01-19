@@ -28,3 +28,5 @@ The rest of the window contains the graph and its minimap, as well as  backend-s
 * left-clicking an entity widget will select it. Pressing control at the same time adds the entity to the existing selection.
 * dragging the graph-area while the left mouse button is pressed, selects all entities in the drag area
 * right clicking on entity- and relation widgets may open a context menu, allowing the folding/expanding of subgraphs as well as backend-specific actions
+
+RI ships with a light and a dark skin, which fit in with Unity's two skins. Each skin contains style settings for the entity widget, relations and the minimap. You can access the active skin through the gears menu (far right on the toolbar). Since backends have full control over drawing the entity widget, they may choose to ignore the skin. By default, the selected nodes are marked by a blue or yellow outline, expandable nodes are marked by a red outline.
