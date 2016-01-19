@@ -81,6 +81,7 @@ using RelationsInspector.Backend;
 		api.RemoveRelation( source, target, tag );
 	}
 ```
+[(Complete file)](https://gist.github.com/seldomU/1166a89a6206894b5629)
 
 Removing a relation is straightforward. Our deletion function disconnects the GameObject transform and tells the API to remove the relation edge from the graph. 
 
@@ -108,6 +109,7 @@ Add a variable ```string searchstring;``` to the class, also add this function:
         return base.OnGUI();
     }
 ```
+[(Complete file)](https://gist.github.com/seldomU/170de2c4634fcae5f3bf)
 
 Here we use the searchfield utility, which update the entity selecting through the api for us, based on the value of *searchstring*. At the end *base.OnGUI* calculates the remaining window space for us.
 
@@ -132,6 +134,8 @@ Add this function:
 		Undo.DestroyObjectImmediate( entity );
 	}
 ```
+[(Complete file)](https://gist.github.com/seldomU/c7f3caa78d10d6b3491a)
+
 Unity cleans up the broken transform references that result from removing a GameObject. For other entity types, you have to do this yourself: use the API's FindRelations method and clean them all up before removing the entity, like it's done [here](https://github.com/seldomU/RIBackendUtil/blob/master/ScriptableObjectBackend.cs#L101).
 
 #### Layout caching
