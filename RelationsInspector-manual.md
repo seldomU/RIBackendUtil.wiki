@@ -1,4 +1,4 @@
-The relations inspector is a Unity editor extension that lets the user visualize and edit relations between all kinds of project data. It will be called *RI* in this manual, to avoid confusion with Unity's inspector window.
+The RelationsInspector is a Unity editor extension that lets the user visualize and edit relations between all kinds of project data. It will be called *RI* in this manual, to avoid confusion with Unity's inspector window.
 
 ![screenshots](http://i.imgur.com/1OgxgAF.gif "some screenshots")
 
@@ -27,5 +27,4 @@ The rest of the window contains the graph and its minimap, as well as  backend-s
 * clicking into the minimap makes the window focus on the clicked location
 * left-clicking an entity widget will select it. Pressing control at the same time adds the entity to the existing selection.
 * dragging the graph-area while the left mouse button is pressed, selects all entities in the drag area
-* right-clicking the graph-area while pressing control creates an entity, if the backend permits
-* right clicking on entity- and relationwidgets is handled by each backend. It may open a context menu
+* right clicking on entity- and relation widgets may open a context menu, allowing the folding/expanding of subgraphs as well as backend-specific actions
