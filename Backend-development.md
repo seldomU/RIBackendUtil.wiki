@@ -138,5 +138,54 @@ Add this function:
 
 Unity cleans up the broken transform references that result from removing a GameObject. For other entity types, you have to do this yourself: use the API's FindRelations method and clean them all up before removing the entity, like it's done [here](https://github.com/seldomU/RIBackendUtil/blob/master/ScriptableObjectBackend.cs#L101).
 
+### Node Widget UI
+
+The Backend is responsible for drawing the node widgets, it gets a DrawContent call for each node on the screen. That call comes with the node's entity, position and number of other parameters. It expects a Rect in return, which is used as the widget's bounding box when handling mouse events.
+
+The default implementation of MinimalBackend looks like this:
+``` csharp
+	public virtual Rect DrawContent( T entity, EntityDrawContext drawContext )
+	{
+		return DrawUtil.DrawContent( GetContent( entity ), drawContext );
+	}
+```
+
+It maps the node's entity to a GUIContent and passes it to DrawContent, which will create a rect or circle widget from it. if you only need to customize the widget's icon, label or tooltip, simply overwrite GetContent:
+``` csharp
+	public override GUIContent GetContent( T entity )
+	{
+		return new GUIContent(YourLabel, YourIcon, YourTooltip);
+	}
+```
+
+If you want to draw anything other than GUIContent, you can draw your controls on top of the default rect and cicle containers by using the `DrawCircleAndOutline` and `DrawBoxAndBackground` utility methods. For example, this widget shows a slider for a weapon's attack strength:
+
+``` csharp
+	public override Rect DrawContent( Weapon entity, EntityDrawContext drawContext )
+	{
+		// use default code for circle widget
+		if( drawContext.widgetType == EntityWidgetType.Circle)
+			return DrawUtil.DrawCircleWidget( GetContent( entity ), drawContext);
+
+		// draw a slider in the rect widget
+
+		// calculate the required area
+		var sliderExtents = new Vector2( 155, 16 );
+		var paddedSliderExtents = sliderExtents + 2 * new Vector2( 6, 6 );    // padding
+
+		// draw background box
+		var widgetRect = Util.CenterRect( drawContext.position, paddedSliderExtents );
+		DrawUtil.DrawBoxAndBackground( widgetRect, drawContext );
+
+		// draw the slider inside it
+		EditorGUIUtility.labelWidth = 40;
+		entity.attackStrength = EditorGUI.IntSlider( Util.CenterRect( widgetRect.center, sliderExtents ), "Power", entity.attackStrength, 0, 10 );
+
+		return widgetRect;
+	}
+```
+
+
+
 #### Layout caching
 RI can restore the layout of graphs you had opened before. By default, it will do that only for backends that use Unity objects as entities, where it can rely on unique IDs. If you want to overwrite the default behaviour for your backend, for example because you expect the graph contents to change significantly between views, you can put the SaveLayout attribute on your backend class. `[SaveLayout( false )]` will disable layout saving, `[SaveLayout( true )]` will enable it, even for entity types that are not Unity objects.
