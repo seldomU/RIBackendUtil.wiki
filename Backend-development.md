@@ -158,14 +158,14 @@ It maps the node's entity to a GUIContent and passes it to DrawContent, which wi
 	}
 ```
 
-If you want to draw anything other than GUIContent, you can draw your controls on top of the default rect and cicle containers by using the `DrawCircleAndOutline` and `DrawBoxAndBackground` utility methods. For example, this widget shows a slider for a weapon's attack strength:
+If you want to draw anything other than GUIContent, you can draw your controls on top of the default rect and cicle containers by using the `DrawCircleAndOutline` and `DrawBoxAndBackground` utility methods. For example, this widget shows a slider control for the selected GameObject's layer value:
 
 ``` csharp
-	public override Rect DrawContent( Weapon entity, EntityDrawContext drawContext )
+	public override Rect DrawContent( GameObject entity, EntityDrawContext drawContext )
 	{
-		// use default code for circle widget
-		if( drawContext.widgetType == EntityWidgetType.Circle)
-			return DrawUtil.DrawCircleWidget( GetContent( entity ), drawContext);
+		// for unselected rects and all circle widgets, draw them the default way
+		if ( drawContext.widgetType == EntityWidgetType.Circle || !drawContext.isSelected )
+			return DrawUtil.DrawContent( GetContent( entity ), drawContext );
 
 		// draw a slider in the rect widget
 
@@ -179,7 +179,7 @@ If you want to draw anything other than GUIContent, you can draw your controls o
 
 		// draw the slider inside it
 		EditorGUIUtility.labelWidth = 40;
-		entity.attackStrength = EditorGUI.IntSlider( Util.CenterRect( widgetRect.center, sliderExtents ), "Power", entity.attackStrength, 0, 10 );
+		entity.layer = EditorGUI.IntSlider( Util.CenterRect( widgetRect.center, sliderExtents ), "Layer", entity.layer, 0, 31 );
 
 		return widgetRect;
 	}
